@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra Cứu Thông Tin Quảng Cáo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <div class="main-layout">
+            <!-- Cột trái: Tìm kiếm và Upload -->
+            <div class="glass-card main-content">
+                <h1 class="title">Tra Cứu Quảng Cáo</h1>
+                
+                <div class="upload-section">
+                    <label for="excel-upload" class="upload-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        Tải lên file Excel báo cáo
+                    </label>
+                    <input type="file" id="excel-upload" accept=".xlsx, .xls, .csv">
+                    <div id="upload-status" class="status-message"></div>
+                </div>
+
+                <div class="search-section">
+                    <div class="search-input-group">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="campaign-id-input" placeholder="Nhập ID Chiến Dịch hoặc Mã Quảng Cáo...">
+                    </div>
+                    <button id="search-btn" class="primary-btn">Tìm Kiếm</button>
+                </div>
+                
+                <div class="divider"></div>
+
+                <div id="results-container" class="results-container">
+                    <!-- Results will be injected here -->
+                    <div class="empty-state">
+                        Vui lòng tải lên file Excel và nhập ID chiến dịch để tra cứu.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải: Danh sách chiến dịch -->
+            <div class="glass-card sidebar">
+                <h2 class="sidebar-title">Danh Sách Chiến Dịch</h2>
+                <div id="campaign-list-container" class="campaign-list-container">
+                    <div class="empty-state">Chưa có dữ liệu</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SheetJS for parsing Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
