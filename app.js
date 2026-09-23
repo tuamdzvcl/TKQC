@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const uploadInput = document.getElementById('excel-upload');
     const uploadStatus = document.getElementById('upload-status');
     const searchInput = document.getElementById('campaign-id-input');
+    const suffixInput = document.getElementById('suffix-input');
     const searchBtn = document.getElementById('search-btn');
     const resultsContainer = document.getElementById('results-container');
 
@@ -70,14 +71,16 @@ document.addEventListener('DOMContentLoaded', () => {
         return (str || '').toString().trim().toLowerCase();
     };
 
-    // Loại bỏ 4 số 0 hoặc 0501 ở cuối của ID
+    // Loại bỏ đuôi tùy chỉnh hoặc 0000 ở cuối của ID
     const cleanId = (idStr) => {
         let str = normalizeStr(idStr);
+        const suffix = (suffixInput.value || '').trim();
+        
         if (str.endsWith('0000')) {
             return str.slice(0, -4);
         }
-        if (str.endsWith('0501')) {
-            return str.slice(0, -4);
+        if (suffix && str.endsWith(suffix)) {
+            return str.slice(0, -suffix.length);
         }
         return str;
     };
@@ -152,7 +155,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const campaignName = row[campaignNameKey] || 'N/A';
             const adGroup = row[adGroupKey] || 'N/A';
-            const adId = row[adIdKey] ? cleanId(row[adIdKey]) + '0501' : 'N/A';
+            const suffix = (suffixInput.value || '').trim();
+            const adId = row[adIdKey] ? cleanId(row[adIdKey]) + suffix : 'N/A';
             const adName = row[adNameKey] || 'N/A';
             let amount = row[amountKey] || 0;
             
@@ -275,6 +279,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     };
+
+    // Khi người dùng đổi số đuôi, tự động render lại sidebar và kết quả tìm kiếm nếu có
+    suffixInput.addEventListener('input', () => {
+        init();
+        if (searchInput.value.trim()) {
+            performSearch();
+        }
+    });
 
     init();
 });
